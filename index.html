@@ -367,191 +367,126 @@ transform:translateY(0) scale(1);
 <section class="results-section">
   <h2>Nos résultats</h2>
   <div class="results-card">
-    <div class="results">
-      <h2>🏆 Nos résultats 2026</h2>
-      <div class="results-table-wrap">
-        <table class="results-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Compétition</th>
-              <th>Lieu</th>
-              <th>Classement</th>
-              <th>Flotte</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Date">28 juillet / 1er août 2026</td>
-              <td data-label="Compétition">Championnat du Monde</td>
-              <td data-label="Lieu">Plymouth 🇬🇧</td>
-              <td data-label="Classement">22e</td>
-              <td data-label="Flotte">58 équipages</td>
-              <td data-label="Description">Objectif atteint, première moitié de classement.</td>
-            </tr>
-            <tr>
-              <td data-label="Date">23 / 27 août 2026</td>
-              <td data-label="Compétition">Championnat de France Jeunes</td>
-              <td data-label="Lieu">Martigues 🇫🇷</td>
-              <td data-label="Classement">12e</td>
-              <td data-label="Flotte">43 équipages</td>
-              <td data-label="Description">L'objectif du club a été atteint. Un grand merci à nos partenaires HYDROCONSULT et la FONDATION ST HELIER.</td>
-            </tr>
-            <tr>
-              <td data-label="Date">Octobre 2026</td>
-              <td data-label="Compétition">Championnat d'Europe</td>
-              <td data-label="Lieu">Barcelone 🇪🇸</td>
-              <td data-label="Classement">24e</td>
-              <td data-label="Flotte">49 équipages</td>
-              <td data-label="Description">Objectif atteint et, malheureusement, dernière régate de Raphaël.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <h2 class="results-title">🏆 Nos résultats 2026</h2>
+    <div class="results-table-wrap">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Compétition</th>
+            <th>Lieu</th>
+            <th>Classement</th>
+            <th>Flotte</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Date">28 Juillet / 1er Août 2026</td>
+            <td data-label="Compétition">Championnat du Monde</td>
+            <td data-label="Lieu">Plymouth 🇬🇧</td>
+            <td data-label="Classement">22</td>
+            <td data-label="Flotte">58 équipages</td>
+            <td data-label="Description">Objectif atteint, premiere moitier de classement</td>
+          </tr>
+          <tr>
+            <td data-label="Date">23/27 Août 2026</td>
+            <td data-label="Compétition">Championnat de France Jeunes</td>
+            <td data-label="Lieu">Martigues 🇫🇷</td>
+            <td data-label="Classement">12</td>
+            <td data-label="Flotte">43 équipages</td>
+            <td data-label="Description">L'objectif du club à etait atteint. Un grand merci à nos partenaires HYDROCONSULT et La FONDATION ST HELIER.</td>
+          </tr>
+          <tr>
+            <td data-label="Date">Octobre</td>
+            <td data-label="Compétition">Championnat d'Europe</td>
+            <td data-label="Lieu">Barcelone 🇪🇸</td>
+            <td data-label="Classement">24eme</td>
+            <td data-label="Flotte">49 équipages</td>
+            <td data-label="Description">Objectif atteint et malheureusement, dérnière régate de Raphael</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
 <style>
-/* Résultats : affichage ordinateur et mobile */
 .results-section {
-  width: 100%;
   max-width: 1100px;
-  box-sizing: border-box;
   margin: 0 auto;
+  padding: 60px 20px;
+  box-sizing: border-box;
 }
-
 .results-card {
-  min-width: 0;
-  background: #fff;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.1);
-}
-
-.results {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  margin: auto;
-  padding: 10px 0;
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  padding: 24px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.1);
 }
-
-.results h2 {
+.results-title {
   text-align: center;
   color: #003366;
+  margin: 0 0 20px;
   border: 0;
   padding: 0;
-  margin: 0 0 20px;
 }
-
 .results-table-wrap {
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
-
 .results-table {
   width: 100%;
-  table-layout: fixed;
   border-collapse: collapse;
-  overflow: hidden;
+  table-layout: fixed;
   border-radius: 12px;
   box-shadow: 0 5px 20px rgba(0,0,0,.12);
 }
-
 .results-table thead {
   background: #0066cc;
   color: white;
 }
-
 .results-table th,
 .results-table td {
-  padding: 12px 10px;
+  padding: 14px 10px;
   text-align: center;
   overflow-wrap: anywhere;
   word-break: normal;
-  vertical-align: middle;
 }
-
-.results-table th:nth-child(1) { width: 15%; }
-.results-table th:nth-child(2) { width: 19%; }
-.results-table th:nth-child(3) { width: 12%; }
-.results-table th:nth-child(4) { width: 10%; }
-.results-table th:nth-child(5) { width: 12%; }
-.results-table th:nth-child(6) { width: 32%; }
-
-.results-table tbody tr:nth-child(even) {
-  background: #f5f8fc;
-}
-
-.results-table tbody tr:hover {
-  background: #dfefff;
-  transition: .2s;
-}
+.results-table tbody tr:nth-child(even) { background: #f5f8fc; }
+.results-table tbody tr:hover { background: #dfefff; transition: .2s; }
 
 @media (max-width: 768px) {
-  .results-section {
-    padding: 35px 12px;
-  }
-
-  .results-card {
-    padding: 14px;
-  }
-
-  .results h2 {
-    font-size: 1.25rem;
-  }
-
+  .results-section { padding: 35px 12px; }
+  .results-card { padding: 16px 12px; }
   .results-table,
   .results-table tbody,
   .results-table tr,
-  .results-table td {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .results-table {
-    box-shadow: none;
-    border-radius: 0;
-  }
-
-  .results-table thead {
-    display: none;
-  }
-
-  .results-table tbody tr {
-    margin-bottom: 16px;
-    padding: 10px 12px;
+  .results-table td { display: block; width: 100%; box-sizing: border-box; }
+  .results-table thead { display: none; }
+  .results-table tr {
+    margin: 0 0 16px;
+    padding: 8px 12px;
     border: 1px solid #dce5ef;
-    border-radius: 12px;
-    background: #f8fbff;
-    box-shadow: 0 3px 10px rgba(0,0,0,.06);
-  }
-
-  .results-table tbody tr:nth-child(even) {
+    border-radius: 10px;
     background: #f8fbff;
   }
-
+  .results-table tbody tr:nth-child(even) { background: #f8fbff; }
   .results-table td {
     display: grid;
-    grid-template-columns: minmax(105px, 38%) minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: minmax(100px, 38%) minmax(0, 1fr);
+    gap: 8px;
     padding: 9px 0;
     text-align: left;
-    border-bottom: 1px solid #e5ebf2;
     overflow-wrap: anywhere;
-    word-break: break-word;
+    border-bottom: 1px solid #e5ebf2;
   }
-
-  .results-table td:last-child {
-    border-bottom: 0;
-  }
-
+  .results-table td:last-child { border-bottom: 0; }
   .results-table td::before {
     content: attr(data-label);
     font-weight: 700;
@@ -560,9 +495,7 @@ transform:translateY(0) scale(1);
 }
 
 @media (max-width: 360px) {
-  .results-section { padding-left: 8px; padding-right: 8px; }
-  .results-card { padding: 10px; }
-  .results-table td { grid-template-columns: 1fr; gap: 4px; }
+  .results-table td { grid-template-columns: minmax(82px, 34%) minmax(0, 1fr); font-size: 13px; }
 }
 </style>
 
