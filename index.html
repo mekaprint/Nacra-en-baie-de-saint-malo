@@ -364,140 +364,112 @@ transform:translateY(0) scale(1);
 </section>
 
 <!-- Nos résultats 2026 -->
-<section class="results-section">
-  <h2>Nos résultats</h2>
-  <div class="results-card">
-    <h2 class="results-title">🏆 Nos résultats 2026</h2>
-    <div class="results-table-wrap">
-      <table class="results-table">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Compétition</th>
-            <th>Lieu</th>
-            <th>Classement</th>
-            <th>Flotte</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Date">28 Juillet / 1er Août 2026</td>
-            <td data-label="Compétition">Championnat du Monde</td>
-            <td data-label="Lieu">Plymouth 🇬🇧</td>
-            <td data-label="Classement">22</td>
-            <td data-label="Flotte">58 équipages</td>
-            <td data-label="Description">Objectif atteint, premiere moitier de classement</td>
-          </tr>
-          <tr>
-            <td data-label="Date">23/27 Août 2026</td>
-            <td data-label="Compétition">Championnat de France Jeunes</td>
-            <td data-label="Lieu">Martigues 🇫🇷</td>
-            <td data-label="Classement">12</td>
-            <td data-label="Flotte">43 équipages</td>
-            <td data-label="Description">L'objectif du club à etait atteint. Un grand merci à nos partenaires HYDROCONSULT et La FONDATION ST HELIER.</td>
-          </tr>
-          <tr>
-            <td data-label="Date">Octobre</td>
-            <td data-label="Compétition">Championnat d'Europe</td>
-            <td data-label="Lieu">Barcelone 🇪🇸</td>
-            <td data-label="Classement">24eme</td>
-            <td data-label="Flotte">49 équipages</td>
-            <td data-label="Description">Objectif atteint et malheureusement, dérnière régate de Raphael</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<section>
+<h2>Nos résultats</h2>
+<div class="grid">
+  <div class="card">
+  <section class="results">
+  <h2>🏆 Nos résultats 2026</h2>
+
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Compétition</th>
+        <th>Lieu</th>
+        <th>Classement</th>
+        <th>Flotte</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+       
+      </tr>
+      <td>28 Juillet / 1er Août 2026</td>
+        <td>Championnat du Monde</td>
+        <td>Plymouth 🇬🇧</td>
+        <td>22</td>
+        <td>58 équipages</td>
+        <td>Objectif atteint, premiere moitier de classement</td>
+
+      <tr>
+         <td>23/27 Août 2026</td>
+        <td>Championnat de France Jeunes</td>
+        <td>Martigues 🇫🇷</td>
+        <td>12</td>
+        <td>43 équipages</td>
+        <td>L'objectif du club à etait atteint. Un grand merci à nos partenaires HYDROCONSULT et La FONDATION ST HELIER.</td>
+
+      <tr>
+        <td>Octobre</td>
+        <td>Championnat d'Europe</td>
+        <td>Barcelone 🇪🇸</td>
+        <td>24eme</td>
+        <td>49 équipages</td>
+        <td>Objectif atteint et malheureusement, dérnière régate de Raphael</td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 
 <style>
-.results-section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 60px 20px;
-  box-sizing: border-box;
+.results{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+    font-family:Arial, Helvetica, sans-serif;
 }
-.results-card {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  background: #fff;
-  padding: 24px;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.1);
+
+.results h2{
+    text-align:center;
+    color:#003366;
+    margin-bottom:20px;
 }
-.results-title {
-  text-align: center;
-  color: #003366;
-  margin: 0 0 20px;
-  border: 0;
-  padding: 0;
+
+.results-table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
 }
-.results-table-wrap {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+
+.results-table thead{
+    background:#0066cc;
+    color:white;
 }
-.results-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0,0,0,.12);
-}
-.results-table thead {
-  background: #0066cc;
-  color: white;
-}
+
 .results-table th,
-.results-table td {
-  padding: 14px 10px;
-  text-align: center;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-.results-table tbody tr:nth-child(even) { background: #f5f8fc; }
-.results-table tbody tr:hover { background: #dfefff; transition: .2s; }
-
-@media (max-width: 768px) {
-  .results-section { padding: 35px 12px; }
-  .results-card { padding: 16px 12px; }
-  .results-table,
-  .results-table tbody,
-  .results-table tr,
-  .results-table td { display: block; width: 100%; box-sizing: border-box; }
-  .results-table thead { display: none; }
-  .results-table tr {
-    margin: 0 0 16px;
-    padding: 8px 12px;
-    border: 1px solid #dce5ef;
-    border-radius: 10px;
-    background: #f8fbff;
-  }
-  .results-table tbody tr:nth-child(even) { background: #f8fbff; }
-  .results-table td {
-    display: grid;
-    grid-template-columns: minmax(100px, 38%) minmax(0, 1fr);
-    gap: 8px;
-    padding: 9px 0;
-    text-align: left;
-    overflow-wrap: anywhere;
-    border-bottom: 1px solid #e5ebf2;
-  }
-  .results-table td:last-child { border-bottom: 0; }
-  .results-table td::before {
-    content: attr(data-label);
-    font-weight: 700;
-    color: #004e92;
-  }
+.results-table td{
+    padding:14px;
+    text-align:center;
 }
 
-@media (max-width: 360px) {
-  .results-table td { grid-template-columns: minmax(82px, 34%) minmax(0, 1fr); font-size: 13px; }
+.results-table tbody tr:nth-child(even){
+    background:#f5f8fc;
+}
+
+.results-table tbody tr:hover{
+    background:#dfefff;
+    transition:0.2s;
+}
+
+@media (max-width:768px){
+    .results-table{
+        font-size:14px;
+    }
+
+    .results-table th,
+    .results-table td{
+        padding:10px;
+    }
 }
 </style>
+  </div>
+</div>
+</section>
+
 
 <!-- Carte Nacra -->
 <section>
