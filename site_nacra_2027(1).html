@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Association Nacra en Baie de Saint-Malo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Leaflet pour la carte -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f4f6f8;
+color:#222;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+position: relative; /* ajouté pour le pseudo-after */
+height:70vh;
+background:url("partenaire/nbsm.jpeg") center/cover no-repeat;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+animation:zoom 1.5s ease;
+}
+
+@keyframes zoom{
+from{transform:scale(1.05);filter:brightness(.7);}
+to{transform:scale(1);}
+}
+
+header img{
+width:260px;
+background:white;
+padding:10px;
+border-radius:50%;
+margin-bottom:20px;
+}
+
+header h1{
+background:rgba(0,0,0,.6);
+padding:20px 30px;
+border-radius:15px;
+}
+
+/* SECTIONS */
+section{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+opacity:0;
+transform:translateY(40px);
+transition:.8s;
+}
+
+section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+h2{
+color:#004e92;
+border-left:5px solid #004e92;
+padding-left:15px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+/* CARDS */
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+transition:transform .7s ease, filter .7s ease;
+}
+
+/* ===== Section Qui sommes nous uniquement ===== */
+
+.team .card{
+text-align:center;
+}
+
+.team .card img{
+width:100%;
+height:auto;           /* garde la vraie proportion */
+max-height:340px;      /* limite visuelle propre */
+object-fit:contain;    /* affiche toute la photo */
+background:#f4f6f8;
+padding:8px;
+border-radius:12px;
+}
+
+
+.card:hover img{
+transform:scale(1.08);
+filter:brightness(1.1);
+}
+
+/* CAROUSEL */
+.carousel{
+position:relative;
+overflow:hidden;
+border-radius:15px;
+}
+
+.carousel-content{
+display:flex;
+transition:transform .5s ease;
+}
+
+.carousel img,
+.carousel video{
+width:100%;
+flex:0 0 100%;
+min-width:100%;
+aspect-ratio:16/9;
+object-fit:cover;
+border-radius:12px;
+}
+
+.carousel button{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:#004e92;
+color:white;
+border:none;
+font-size:2em;
+padding:10px 20px;
+cursor:pointer;
+border-radius:10px;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+/* Vidéos locales */
+.video-container video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+
+/* Galerie média : images et vidéos MP4 intégrées, sans carrousel fragile */
+.media-gallery .card img,
+.media-gallery .card video{
+  display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:12px;
+}
+.media-gallery .card video{background:#000;}
+@media (max-width:600px){.media-gallery{grid-template-columns:1fr;}.media-gallery .card{padding:16px;}}
+\n/* DON - Bouton Faire un don moderne */
+.donate-button {
+    display: inline-block;
+    margin: 30px auto 0 auto;
+    background: #004e92;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 78, 146, 0.4);
+}
+
+.donate-button:hover {
+    background: #0066c0;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 78, 146, 0.5);
+}
+
+/* Cartes presse */
+.press-card {
+  text-align: center;
+}
+.press-card img {
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+.press-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: white;
+  background: #004e92;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+.press-link:hover {
+  background: #FF6A00;
+}
+
+/* PARTENAIRES */
+.partners{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+}
+
+.partners img{max-height:70px;}
+
+/* SOCIAL */
+.social{text-align:center;font-size:2.2em;}
+.social a{margin:0 15px;color:#004e92;transition:.3s;}
+.social a:hover{transform:scale(1.25);color:#00aaff;}
+
+footer{
+background:#000428;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+/* Scroll fluide */
+html{
+scroll-behavior:smooth;
+}
+
+/* Effet léger marin dans le header */
+header::after{
+content:"";
+position:absolute;
+left:0;
+bottom:0;
+width:100%;
+height:120px;
+background:linear-gradient(to top,#f4f6f8,transparent);
+pointer-events:none;
+animation:wave 6s ease-in-out infinite;
+}
+
+@keyframes wave{
+0%{transform:translateY(0);}
+50%{transform:translateY(18px);}
+100%{transform:translateY(0);}
+}
+
+/* Animation progressive des cartes */
+section .card{
+opacity:0;
+transform:translateY(30px) scale(.96);
+transition:transform .6s ease, opacity .6s ease, box-shadow .3s ease;
+}
+
+section .card.show{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+/* Leaflet - carte Nacra */
+#map {
+  width: 100%;
+  height: 500px;
+  border: 2px solid #004e92;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="photo/nacra15fra008.jpg">
+<h1>Association Nacra<br>en<br>Baie de Saint-Malo</h1>
+</header>
+  
+<!-- Qui sommes nous -->
+<section class="team">
+<h2>Qui sommes nous ?</h2>
+
+<h3>Notre équipage</h3>
+
+<div class="grid">
+  
+    <div class="card team-card">
+    <div class="team-photo">
+      <img src="photo/Léo.png" alt="Léo Jolivet">
+    </div>
+    <h3>Léo Jolivet</h3>
+    <p>J'ai 16 ans, lycéen en filière technologique au lycée Les Rimains, je cumule 7 années d'experience dans le monde de la voile. Licencié à la SNBSM, j'ai pratiqué le Hobie Cat 15 et maintenant, le Nacra 15, avec déjà plusieurs traversées de la Manche à mon actif.</p>
+  </div>
+</div>
+
+  <div class="card team-card">
+    <div class="team-photo">
+      <img src="photo/Celestine.jpeg" alt="Celestine Percevault">
+    </div>
+    <h3>Celestine Percevault</h3>
+    <p>J’ai 16 ans, je suis lycéenne en filière générale au lycée l’institution. Après plusieurs années de voile en compétition je souhaite commencer le Nacra 15 l’année prochaine. Je commence à découvrir le support cette année et je suis responsable d'une partie de la communication sur nos réseaux sociaux. Licenciée au YCSL, je pratique le hobie cat 16 et l'Open 5.70.</p>
+  </div>
+
+</section>
+
+<!-- Activités -->
+<section>
+<h2>Activités</h2>
+<div class="grid">
+  <div class="card">
+    <img src="photo/Navigation.jpg">
+    <h3>Navigation</h3>
+    <p>Navigation sportive en baie.</p>
+    <p>En plus des régates et des stages pendant les vacances, nous nous entraînons intensivement toute l'année deux fois par semaine. Nous naviguons avec deux autres Nacra 15 et nous sommes coachés par Julien Loyson à Saint-Lunaire.</p>
+  </div>
+  <div class="card">
+    <img src="photo/Bapteme.jpg">
+    <h3>Nos actions</h3>
+    <p>Découvrir le Nacra 15.</p>
+    <p>Notre but est de faire découvrir le Nacra 15 aux jeunes en les emmenant sur notre bateau. En parallèle, nous organisons aussi des récoltes de fonds à travers la vente de calendriers, de tableaux et l'organisation de concerts.</p>
+  </div>
+  <div class="card">
+    <img src="photo/Presentation.jpg">
+    <h3>Projet sportif</h3>
+    <p>Saison 2027.</p>
+    <p>Construire une nouvelle saison ambitieuse avec Célestine, progresser en Nacra 15 et participer aux grandes compétitions nationales et internationales. Notre objectif : gagner en régularité, en expérience et en performance.</p>
+  </div>
+</div>
+</section>
+
+<!-- Objectifs sportifs 2027 -->
+<section>
+<h2>Objectifs sportifs 2027</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Championnat de France Espoirs</h3>
+    <p>Notre objectif est de préparer une nouvelle campagne de qualification et de viser une performance au Championnat de France Espoirs. Les régates du printemps seront essentielles pour progresser, gagner en régularité et nous mesurer à la flotte nationale.</p>
+  </div>
+  <div class="card">
+    <h3>Régates nationales</h3>
+    <p>Nous participerons aux grandes régates du circuit Nacra 15 pour continuer à apprendre à naviguer dans des flottes nombreuses, améliorer nos départs et renforcer notre expérience en compétition.</p>
+  </div>
+  <div class="card">
+    <h3>Progression internationale</h3>
+    <p>Avec Célestine comme nouvelle barreuse, nous poursuivons notre projet sportif en visant une progression sur le circuit international. La préparation, l'entraînement et la recherche de partenaires seront au cœur de notre saison 2027.</p>
+  </div>
+</div>
+</section>
+
+<!-- Nos résultats 2026 -->
+<section>
+<h2>Nos résultats</h2>
+<div class="grid">
+  <div class="card">
+  <section class="results">
+  <h2>🏆 Nos résultats 2026</h2>
+
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Compétition</th>
+        <th>Lieu</th>
+        <th>Classement</th>
+        <th>Flotte</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+       
+      </tr>
+      <td>28 Juillet / 1er Août 2026</td>
+        <td>Championnat du Monde</td>
+        <td>Plymouth 🇬🇧</td>
+        <td>22</td>
+        <td>58 équipages</td>
+        <td>Objectif atteint, premiere moitier de classement</td>
+
+      <tr>
+         <td>23/27 Août 2026</td>
+        <td>Championnat de France Jeunes</td>
+        <td>Martigues 🇫🇷</td>
+        <td>12</td>
+        <td>43 équipages</td>
+        <td>L'objectif du club à etait atteint. Un grand merci à nos partenaires HYDROCONSULT et La FONDATION ST HELIER.</td>
+
+      <tr>
+        <td>Octobre</td>
+        <td>Championnat d'Europe</td>
+        <td>Barcelone 🇪🇸</td>
+        <td>24eme</td>
+        <td>49 équipages</td>
+        <td>Objectif atteint et malheureusement, dérnière régate de Raphael</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<style>
+.results{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.results h2{
+    text-align:center;
+    color:#003366;
+    margin-bottom:20px;
+}
+
+.results-table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+}
+
+.results-table thead{
+    background:#0066cc;
+    color:white;
+}
+
+.results-table th,
+.results-table td{
+    padding:14px;
+    text-align:center;
+}
+
+.results-table tbody tr:nth-child(even){
+    background:#f5f8fc;
+}
+
+.results-table tbody tr:hover{
+    background:#dfefff;
+    transition:0.2s;
+}
+
+@media (max-width:768px){
+    .results-table{
+        font-size:14px;
+    }
+
+    .results-table th,
+    .results-table td{
+        padding:10px;
+    }
+}
+</style>
+  </div>
+</div>
+</section>
+
+
+<!-- Carte Nacra -->
+<section>
+<h2>Lieu de navigation Nacra</h2>
+<div id="map"></div>
+</section>
+
+<!-- Carrousel photos et vidéos 2027 -->
+<section>
+<h2>Photos & vidéos</h2>
+<p>Retrouvez les photos et vidéos de notre saison 2027. Utilisez les flèches pour faire défiler les médias.</p>
+<div class="carousel media-carousel" id="mediaCarousel">
+  <div class="carousel-content">
+    <img src="photo/photo1.jpg" alt="Notre Nacra 15 en navigation" loading="lazy">
+    <video src="video/nacra15_fra0081.0.mp4" controls preload="metadata" playsinline poster="photo/Navigation.jpg">Votre navigateur ne prend pas en charge la lecture vidéo.</video>
+    <img src="photo/nacra151.0.jpg" alt="Navigation en Nacra 15" loading="lazy">
+    <video src="video/nacra15_fra0081.1.mp4" controls preload="metadata" playsinline poster="photo/Presentation.jpg">Votre navigateur ne prend pas en charge la lecture vidéo.</video>
+    <img src="photo/nacra151.1.jpg" alt="Notre équipage sur l'eau" loading="lazy">
+    <video src="video/nacra15_fra0081.2.mp4" controls preload="metadata" playsinline poster="photo/nacra151.0.jpg">Votre navigateur ne prend pas en charge la lecture vidéo.</video>
+    <img src="photo/nacra151.3.jpeg" alt="Régate Nacra 15" loading="lazy">
+    <img src="photo/nacra151.4.jpeg" alt="Nacra 15 en baie de Saint-Malo" loading="lazy">
+    <img src="photo/nacra151.5.jpeg" alt="Entraînement en Nacra 15" loading="lazy">
+  </div>
+  <button class="prev" type="button" aria-label="Média précédent">‹</button>
+  <button class="next" type="button" aria-label="Média suivant">›</button>
+</div>
+</section>
+
+<!-- Presse -->
+<section>
+<h2>Ils parlent de nous</h2>
+<div class="grid">
+  <div class="card press-card">
+    <img src="presse/tvrenne.jpeg" alt="TV Rennes">
+    <h3>TV-Rennes</h3>
+    <p>Reportage sur notre projet sportif et la navigation en baie.</p>
+    <a class="press-link" href="https://www.tvr.bzh/replay/52a4935-c-l-invite-05-12-2025" target="_blank" rel="noopener">Voir l’interview</a>
+  </div>
+  <div class="card press-card">
+    <img src="presse/lesechos.jpeg" alt="Les Echos">
+    <h3>Les Echos</h3>
+    <p>Présentation de nos actions et projets sportifs pour la jeunesse.</p>
+    <a class="press-link" href="https://www.lesechos.fr/pme-regions/bretagne/hydroconsult-confirme-son-ancrage-local-grace-au-mecenat-2195417" target="_blank" rel="noopener">Voir l’article</a>
+  </div>
+  <div class="card press-card">
+    <img src="presse/courseaularge.jpeg" alt="Course au Large">
+    <h3>Course au Large</h3>
+    <p>Article sur nos jeunes navigateurs et leur participation aux régates.</p>
+    <a class="press-link" href="https://www.courseaularge.com/nacra15-hydroconsult-soutient-deux-jeunes-navigateurs-malouins-en-nacra-15.html" target="_blank" rel="noopener">Voir l’article</a>
+  </div>
+  <div class="card press-card">
+    <img src="partenaire/techbretagne.png" alt="tech bretagne">
+    <h3>TECH Bretagne</h3>
+    <p>Blog de l'entreprise Tech Bretagne située à la Gouesnière. Spécialisé dans la maintenance industrielle.</p>
+    <a class="press-link" href="https://techbretagne.fr/nacra-15-saint-malo-leo-jolivet/" target="_blank" rel="noopener">Voir l’article</a>
+  </div>
+</div>
+</section>
+
+<!-- Don -->
+<section>
+<h2>💙 Soutenir l’association</h2>
+<div class="card" style="text-align: center;">
+<p>En soutenant l’Association Nacra en Baie de Saint-Malo, vous contribuez directement au développement d’un projet sportif ambitieux.</p>
+<a href="https://www.helloasso.com/associations/nacra-en-baie-de-saint-malo" target="_blank" class="donate-button">❤️ Faire un don via HelloAsso</a>
+</div>
+</section>
+
+<!-- Contact -->
+<section>
+<h2>Nous contacter</h2>
+<div class="card">
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe9UHiA8uA0OTOPDDsn4n9jyHEsHxAtnniwyakwP18JTUMleg/viewform?embedded=true"
+width="100%" height="800" style="border:0;border-radius:15px;"></iframe>
+</div>
+</section>
+
+<!-- Partenaires -->
+<section>
+<h2>Partenaires</h2>
+<div class="partners">
+<a href="https://www.hydroconsult.fr/en/" target="_blank"><img src="partenaire/hydroconsult.png" alt="Hydroconsult"></a>
+<a href="https://www.pole-sthelier.fr" target="_blank"><img src="partenaire/fondationsthelier.png" alt="Fondation"></a>
+<a href="https://techbretagne.fr/" target="_blank"><img src="partenaire/techbretagne.png" alt="Tech Bretagne"></a>
+<a href="https://lespaysagesdebretagne.fr/" target="_blank"><img src="partenaire/paysagedebretagne.png" alt="Tech Bretagne"></a>
+<a href="https://snbsm.com/" target="_blank"><img src="partenaire/SNBSM.png" alt="SNBSM"></a>
+<a href="https://www.ycsl.net/" target="_blank"><img src="partenaire/YCSL.png" alt="YCSL"></a>
+</div>
+</section>
+
+<!-- Réseaux -->
+<section class="social">
+<a href="https://www.instagram.com/nacra15_fra008"><i class="fab fa-instagram"></i></a>
+<a href="https://www.facebook.com/61582882088626/"><i class="fab fa-facebook"></i></a>
+<a href="https://www.youtube.com/@Nacra15FRA008"><i class="fab fa-youtube"></i></a>
+<a href="https://www.tiktok.com/@nacra15_fra008"><i class="fab fa-tiktok"></i></a>
+<a href="https://www.linkedin.com/company/nacra-15-rapha%C3%ABl-simon/posts/?feedView=all" target="_blank"><i class="fab fa-linkedin"></i></a>
+<a href="mailto:nbsm@gmail.com"><i class="fas fa-envelope"></i></a>
+</section>
+
+<footer>
+© 2027 – Association Nacra en Baie de Saint-Malo
+</footer>
+
+<script>
+/* IntersectionObserver pour faire apparaître les sections */
+const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            const cards = entry.target.querySelectorAll(".card");
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add("show");
+                }, 120 * index);
+            });
+        }
+    });
+}, { threshold: 0.25 });
+
+document.querySelectorAll("section").forEach(sec => sectionObserver.observe(sec));
+
+/* Carrousels */
+function initCarousel(id){
+    const c = document.getElementById(id);
+    if(!c) return;
+
+    const track = c.querySelector(".carousel-content");
+    const items = track.children;
+    let i = 0;
+
+    function update() {
+        track.style.transform = "translateX(-" + i*100 + "%)";
+    }
+
+    const nextBtn = c.querySelector(".next");
+    const prevBtn = c.querySelector(".prev");
+    nextBtn.onclick = () => { i = (i+1) % items.length; update(); };
+    prevBtn.onclick = () => { i = (i-1 + items.length) % items.length; update(); };
+
+    let auto = setInterval(() => { i = (i+1) % items.length; update(); }, 4000);
+    c.addEventListener("mouseenter", () => clearInterval(auto));
+    c.addEventListener("mouseleave", () => {
+        auto = setInterval(() => { i = (i+1) % items.length; update(); }, 4000);
+    });
+}
+
+initCarousel("mediaCarousel");
+
+/* Leaflet - carte Nacra */
+var map = L.map('map').setView([48.75, -2.00], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// localisation du site de Bon Secours - Saint-Malo
+var bonSecoursLat = 48.64871;
+var bonSecoursLng = -2.02986;
+
+L.marker([bonSecoursLat, bonSecoursLng]).addTo(map)
+  .bindPopup('<b>Plage de Bon Secours</b><br>Saint-Malo')
+  .openPopup();
+
+// zone autour de la plage (optionnel)
+var zone = L.polygon([
+    [48.650, -2.032],
+    [48.650, -2.028],
+    [48.647, -2.028],
+    [48.647, -2.032]
+], {color: 'blue', fillOpacity: 0.2}).addTo(map);
+
+// recentrer la carte sur Bon Secours
+map.setView([bonSecoursLat, bonSecoursLng], 15);
+
+</script>
+</body>
+</html>
